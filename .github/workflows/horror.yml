@@ -1,0 +1,18 @@
+
+name: Horror AI Cloud Automation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * *"
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start cloud workflow
+        run: |
+          echo "Horror AI Cloud Workflow Started"
+          echo "Cloud server is working"
+          echo "Ready for next automation steps"
+          
