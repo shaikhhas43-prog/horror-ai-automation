@@ -3,16 +3,30 @@ name: Horror AI Cloud Automation
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "30 3 * * *"
 
 jobs:
   start:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Start cloud workflow
-        run: |
-          echo "Horror AI Cloud Workflow Started"
-          echo "Cloud server is working"
-          echo "Ready for next automation steps"
-          
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Generate Horror Story
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python main.py
+
+      - name: Save Story
+        uses: actions/upload-artifact@v4
+        with:
+          name: horror-story
+          path: output/story.txt
