@@ -1,4 +1,5 @@
 import os
+import time
 from google import genai
 
 def generate_horror_story():
@@ -17,19 +18,36 @@ def generate_horror_story():
     Write in Roman Hindi.
     """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt
-    )
+    for attempt in range(4):
+        try:
+            print(f"Generating story... Attempt {attempt + 1}")
 
-    story = response.text
+            response = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=prompt
+            )
 
-    os.makedirs("output", exist_ok=True)
+            story = response.text
 
-    with open("output/story.txt", "w", encoding="utf-8") as file:
-        file.write(story)
+            if not story:
+                raise ValueError("Empty story received")
 
-    print(story)
+            os.makedirs("output", exist_ok=True)
+
+            with open("output/story.txt", "w", encoding="utf-8") as file:
+                file.write(story)
+
+            print("HORROR STORY GENERATED SUCCESSFULLY!")
+            print(story)
+            return
+
+        except Exception as error:
+            print(f"Attempt failed: {error}")
+
+            if attempt == 3:
+                raise
+
+            time.sleep(10 * (2 ** attempt))
 
 if __name__ == "__main__":
     generate_horror_story()
