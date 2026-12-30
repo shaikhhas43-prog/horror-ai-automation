@@ -1,4 +1,3 @@
-
 name: Horror AI Cloud Automation
 
 on:
@@ -28,11 +27,12 @@ jobs:
       - name: Generate Hindi Voice
         run: python voice.py
 
-      - name: Save Story and Voice
+      - name: Create Horror Video
+        run: python video.py
+
+      - name: Save Horror Video
         uses: actions/upload-artifact@v4
         with:
-          name: horror-video-files
-          path: |
-            output/story.txt
-            output/horror_voice.mp3
+          name: horror-short-video
+          path: output/
           if-no-files-found: error
