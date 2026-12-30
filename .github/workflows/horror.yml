@@ -25,8 +25,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python main.py
 
-      - name: Save Story
+      - name: Generate Hindi Voice
+        run: python voice.py
+
+      - name: Save Story and Voice
         uses: actions/upload-artifact@v4
         with:
-          name: horror-story
-          path: output/story.txt
+          name: horror-video-files
+          path: |
+            output/story.txt
+            output/horror_voice.mp3
+          if-no-files-found: error
